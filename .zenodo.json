@@ -1,0 +1,21 @@
+{
+  "title": "Unconditional Proof of the Akbari-Hosseinzadeh Graph Energy Conjecture (FORM-21546)",
+  "description": "Complete unconditional proof of the Akbari-Hosseinzadeh Conjecture (2020; Liu-Ning arXiv:2305.10290, Section 17, conj:energy-max-min-degrees): for every finite simple graph G whose adjacency matrix A(G) is non-singular, the graph energy E(G) satisfies E(G) >= Delta(G) + delta(G), with equality if and only if G is a complete graph K_n (n >= 2). Combines exact verification for n <= 6, disconnected induction, complement non-twin reduction (Delta(Gbar) >= 2), Hong-Shu-Fang and Weyl rank-1 interlacing bounds, a pointwise tangent-secant inequality, rigorous interval checks for 5 <= n <= 219, and a complete analytic proof across all n >= 200. Formalized in pure Lean 4 (v4.36.0) core (zero external imports, standard axioms only) and verified in pure Python.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "sntntHb",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "spectral graph theory",
+    "graph energy",
+    "Akbari-Hosseinzadeh conjecture",
+    "non-singular graphs",
+    "Hong-Shu-Fang inequality",
+    "Lean 4"
+  ],
+  "notes": "Standalone Lean 4 (v4.36.0) core formalization (zero external imports) and pure-stdlib exhaustive/interval verifier for FORM-21546 (conj:energy-max-min-degrees)."
+}

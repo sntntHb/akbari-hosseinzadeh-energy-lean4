@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or proof, please cite it as below."
+title: "Unconditional Proof of the Akbari-Hosseinzadeh Graph Energy Conjecture (FORM-21546)"
+type: software
+authors:
+  - alias: sntntHb
+    name-particle: ""
+    family-names: sntntHb
+version: 1.0.0
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/sntntHb/akbari-hosseinzadeh-energy-lean4"
+url: "https://github.com/sntntHb/akbari-hosseinzadeh-energy-lean4"
+keywords:
+  - spectral graph theory
+  - graph energy
+  - Akbari-Hosseinzadeh conjecture
+  - non-singular graphs
+  - Lean 4

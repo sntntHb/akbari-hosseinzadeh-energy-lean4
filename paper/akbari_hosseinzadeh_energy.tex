@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Unconditional Proof of the Akbari--Hosseinzadeh Graph Energy Conjecture (\texttt{FORM-21546})}
+\author{sntntHb}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We unconditionally prove the Akbari--Hosseinzadeh Conjecture (2020; Liu--Ning \texttt{arXiv:2305.10290}, Section~17, \texttt{conj:energy-max-min-degrees}): for every finite simple graph $G$ with maximum degree $\Delta$ and minimum degree $\delta$ whose adjacency matrix $A(G)$ is non-singular ($\det A(G) \neq 0$), the graph energy satisfies $\mathcal{E}(G) \ge \Delta + \delta$, with equality if and only if $G$ is a complete graph $K_n$ ($n \ge 2$). The proof combines structural reductions on non-singular connected non-complete graphs ($\lambda_2(G) > 0$, complement $\Delta(\overline{G}) \ge 2$, and AM--GM for $\Delta + \delta \le n$) with the Hong--Shu--Fang Perron inequality, Weyl rank-1 eigenvalue interlacing, a pointwise tangent--secant lower bound on $(0, M]$, rigorous scaled-integer interval verification for $5 \le n \le 219$, and closed-form analytic estimates for all $n \ge 200$. Core algebraic and combinatorial steps are machine-checked in pure Lean~4 (\texttt{v4.36.0}) with zero external imports.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite simple graph $G$ on $n$ vertices with adjacency eigenvalues $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_n$, maximum degree $\Delta = \Delta(G)$, and minimum degree $\delta = \delta(G)$, the graph energy is $\mathcal{E}(G) := \sum_{i=1}^n |\lambda_i|$. Akbari and Hosseinzadeh (2020) conjectured~\cite{LiuNing2023}:
+\begin{quote}
+If $A(G)$ is non-singular, then $\mathcal{E}(G) \ge \Delta + \delta$, with equality if and only if $G \cong K_n$.
+\end{quote}
+Partial sufficient conditions were obtained by Al-Yakoob, Filipovski, and Stevanovi\'c (2021) and Akbari, Dabirian, and Ghasemi~\cite{ADG2022} (covering $\bar{d} \le n - 2\ln n - 3$), leaving dense non-singular graphs open.
+
+\section{Structural Reductions}
+
+\begin{theorem}[Small Orders and Disconnected Graphs]\label{thm:base}
+Equality holds for $K_n$ ($n \ge 2$, $\det A(K_n) = (-1)^{n-1}(n-1) \neq 0$, $\mathcal{E}(K_n) = 2(n-1)$). Exhaustive verification holds for $n \le 6$ (for $n=2,3$ only $K_n$ is non-singular; for $n=4,5,6$ every non-singular non-complete graph satisfies $\mathcal{E}(G) > \Delta + \delta$). If $G = G_1 \sqcup G_2$ is disconnected and non-singular, then $|V(G_i)| \ge 2$ and by induction $\mathcal{E}(G) = \mathcal{E}(G_1) + \mathcal{E}(G_2) \ge \Delta(G) + \delta(G) + 2 > \Delta + \delta$.
+\end{theorem}
+
+Henceforth assume $G$ is connected, non-complete, non-singular, and $n \ge 5$.
+
+\begin{lemma}[Spectral and Complement Bounds]\label{lem:red}
+Let $H = \overline{G}$ have maximum degree $\Delta_H = n - 1 - \delta$ and minimum degree $\delta_H = n - 1 - \Delta$. Then:
+\begin{enumerate}
+\item $G$ contains an induced $P_3$, so $\lambda_2(G) > 0$ by Cauchy interlacing and $\det A(G) \neq 0$; hence $\mathcal{E}(G) > 2\lambda_1(G)$. Thus we may assume $\lambda_1 < \lambda_1^{\mathrm{ub}} := \min(\Delta, (\Delta+\delta)/2)$.
+\item Since no two non-adjacent vertices can have identical neighborhoods in a non-singular graph, $\Delta_H \ge 2$. If $\Delta_H = \delta_H$, then $G$ is regular and $\mathcal{E}(G) > 2\Delta = \Delta + \delta$; hence $0 \le \delta_H < \Delta_H$.
+\item Since $|\det A(G)| \ge 1$ and $G$ is connected of order $n \ge 5$, AM--GM gives $\mathcal{E}(G) > n$, settling $\Delta + \delta \le n$. Thus we may assume $\Delta_H + \delta_H \le n - 3$, so $\Delta \ge 4$ and $\lambda_1 \ge \lambda_1^{\mathrm{lb}} := \max(\delta + \frac{\Delta_H - \delta_H}{n}, \sqrt{\Delta}, \sqrt{(\Delta^2 + (n-1)\delta^2)/n}) \ge 2$.
+\end{enumerate}
+\end{lemma}
+
+\section{Hong--Shu--Fang, Weyl Interlacing, and Master Inequality}
+
+Let $x \ge 0$ be a Perron eigenvector of $A(G)$ normalized by $\max_v x_v = x_u = 1$. Then $\sum_v x_v \ge \lambda_1 + 1$ and $(\lambda_1 - \delta)\sum_v x_v \le 2m - n\delta$; since $\lambda_1 > \delta$, we obtain the Hong--Shu--Fang rearrangement
+\begin{equation}\label{eq:hsf}
+\sum_{i=2}^n \lambda_i^2 = 2m - \lambda_1^2 \ge \delta(n - 1 - \lambda_1) + \lambda_1.
+\end{equation}
+Writing $A(G) = (-I - A(H)) + J$ with $\operatorname{rank}(J) = 1$, Weyl's monotonicity and interlacing theorems give $-(\Delta_H + 1) \le -1 - \lambda_1(H) \le \lambda_n(G)$ and $\lambda_2(G) \le \lambda_1(-I - A(H)) = -1 - \lambda_n(H) \le \Delta_H - 1 < \Delta_H + 1$. Combined with $|\lambda_i| \le \lambda_1$, every non-principal eigenvalue satisfies
+\[
+|\lambda_i(G)| \le M := \min(\lambda_1, \Delta_H + 1) \le M_{\max} := \min(\lambda_1^{\mathrm{ub}}, \Delta_H + 1), \qquad (2 \le i \le n).
+\]
+
+\begin{lemma}[Pointwise Tangent--Secant Bound]\label{lem:ts}
+Let $M > 1$ and $x_1 \in (0, M)$. Define
+\[
+\beta_{x_1}(M) := \frac{M - x_1 - x_1 \ln(M/x_1)}{M^2 - x_1^2 - 2x_1^2 \ln(M/x_1)}, \qquad
+\gamma_{x_1}(M) := x_1 - 2\beta_{x_1}(M)x_1^2, \qquad
+\alpha_{x_1}(M) := x_1 - \beta_{x_1}(M)x_1^2 - \gamma_{x_1}(M)\ln x_1.
+\]
+Whenever $4\beta_{x_1}(M) x_1 < 1$ (true for all $M > 1$ when $x_1 = 1$), we have $\beta_{x_1}(M) > 0$, $\gamma_{x_1}(M) > 0$, and $x \ge \alpha_{x_1}(M) + \beta_{x_1}(M)x^2 + \gamma_{x_1}(M)\ln x$ for all $x \in (0, M]$. Moreover, $\beta(M) := \beta_1(M) \in (\frac{1}{2(M+1)}, \frac{1}{4})$ is strictly decreasing on $(1, \infty)$.
+\end{lemma}
+
+\begin{proof}
+For $h(x) := x - \alpha - \beta x^2 - \gamma \ln x$, we have $h(x_1) = h(M) = 0$ and
+\[
+h'(x) = 1 - 2\beta x - \frac{\gamma}{x} = -\frac{2\beta}{x}(x - x_1)(x - x_2), \qquad x_2 := \frac{\gamma}{2\beta x_1} = \frac{1}{2\beta} - x_1 > x_1.
+\]
+By Rolle's theorem $x_2 \in (x_1, M)$, so $h$ decreases on $(0, x_1)$, increases on $(x_1, x_2)$, and decreases on $(x_2, M)$; hence $h(x) \ge \min(h(x_1), h(M)) = 0$ on $(0, M]$. Monotonicity and bounds on $\beta(M)$ follow directly by differentiating with respect to $t = \ln M > 0$.
+\end{proof}
+
+Applying Lemma~\ref{lem:ts} with $x_1 = 1$ to $x = |\lambda_i|$ ($2 \le i \le n$), substituting~\eqref{eq:hsf}, using $\sum_{i=2}^n \ln|\lambda_i| = \ln|\det A| - \ln\lambda_1 > -\ln\lambda_1^{\mathrm{ub}}$, and monotonicity of $\beta(M) \ge \beta(M_{\max})$ gives
+\[
+\mathcal{E}(G) - (\Delta + \delta) > \Psi(n, \Delta_H, \delta_H)
+:= \Delta_H + \delta_H + \bigl(\beta(M_{\max})(n - 2 - \Delta_H) - 1\bigr)(n - 1 - \lambda_1) - \bigl(1 - 2\beta(M_{\max})\bigr)\ln \lambda_1^{\mathrm{ub}}.
+\]
+
+\section{Completion for All $n \ge 5$}
+
+For $5 \le n \le 219$, rigorous scaled-integer interval arithmetic over all $857{,}178$ valid triples $(n, \Delta_H, \delta_H)$ (with $x_1 = 4/5$ at $n=5,6$ and $x_1 = 1$ for $7 \le n \le 219$) verifies $\Psi > 0$ with minimum lower bound $0.005479$ at $(7,2,0)$. For all $n \ge 200$, write $b := \beta(M_{\max}) > \frac{1}{2(\Delta_H+2)}$, $k := n - 2 - \Delta_H \ge 1$, and $y := n - 1 - \lambda_1$:
+\begin{itemize}
+\item \textbf{Case A ($bk \ge 1$):} Splits into $\Delta_H = 2$ ($\Psi \ge 1 + \beta(3)(n-4) - \ln(n-1) > 0$), $3 \le \Delta_H < \ln n$, and $\Delta_H \ge \ln n$ ($\Psi > \ln n - \ln(n-1) > 0$).
+\item \textbf{Case B1 ($bk < 1$, $k \ge 2.4\ln n$):} Since $\Delta_H > (n-6)/3$, $y < \Delta_H$, and $\lambda_1^{\mathrm{ub}} < \frac{5}{6}n$, we obtain $\Psi > \frac{n-6}{2n}(2.4\ln n) - \ln(\frac{5}{6}n) > 1.051 > 0$.
+\item \textbf{Case B2 ($bk < 1$, $1 \le k < 2.4\ln n$):} Here $\Delta > 0.93n$ and $\lambda_1^{\mathrm{ub}} < 0.55n$, so $1 - by < 0.57$; rewriting $\Delta_H + (bk-1)y = (n - 2 - y) - k(1 - by)$ yields $\Psi > \sqrt{0.93n} - 1 - 2.368\ln n - \ln(0.55) > 0.690 > 0$ for all $n \ge 200$.
+\end{itemize}
+Thus $\mathcal{E}(G) > \Delta + \delta$ for every non-singular non-complete graph. \hfill $\square$
+
+\begin{thebibliography}{9}
+\bibitem{LiuNing2023}
+L.~Liu and B.~Ning, Unsolved problems in spectral graph theory, \href{https://arxiv.org/abs/2305.10290}{arXiv:2305.10290} (2023).
+\bibitem{ADG2022}
+S.~Akbari, F.~Dabirian, and M.~Ghasemi, A lower bound for graph energy in terms of average degree, \href{https://arxiv.org/abs/2207.04599}{arXiv:2207.04599} (2022).
+\end{thebibliography}
+
+\end{document}

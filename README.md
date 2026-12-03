@@ -2,6 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![unsolved-science PR #4137](https://img.shields.io/badge/unsolved--science-PR%20%234137-purple.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4137)
 
 This repository gives a complete unconditional proof of **Conjecture `conj:energy-max-min-degrees`** (Akbari–Hosseinzadeh, 2020) from Section 17 (*Two lower bounds on graph energy*) of Lele Liu and Bo Ning, *Unsolved Problems in Spectral Graph Theory* ([arXiv:2305.10290](https://arxiv.org/abs/2305.10290)):
 

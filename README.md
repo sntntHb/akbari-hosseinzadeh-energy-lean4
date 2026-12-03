@@ -1,5 +1,7 @@
 # Unconditional Proof of the Akbari–Hosseinzadeh Graph Energy Conjecture (`FORM-21546`)
 
+[![Verify Lean 4](https://github.com/sntntHb/akbari-hosseinzadeh-energy-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/akbari-hosseinzadeh-energy-lean4/actions/workflows/verify.yml)
+
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![unsolved-science PR #4137](https://img.shields.io/badge/unsolved--science-PR%20%234137-purple.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4137)
